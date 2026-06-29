@@ -1,0 +1,18 @@
+
+###
+
+
+GET {{baseUrl}}/info/esp32/partitions  HTTP/1.1
+
+###
+
+POST {{baseUrl}}/info/esp32/partitions  HTTP/1.1
+
+###
+
+PUT {{baseUrl}}/info/esp32/partitions  HTTP/1.1
+
+
+###
+
+DELETE {{baseUrl}}/info/esp32/partitions  HTTP/1.1

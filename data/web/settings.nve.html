@@ -1,0 +1,128 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <title>AGV-Motion</title>
+  <link href="./assets/css/tabler.min.css" rel="stylesheet" />
+  <link href="./assets/css/agv-styles.css" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="page">
+    <!-- Navbar -->
+    <header class="navbar navbar-expand-md d-print-none">
+      <div class="container-xl">
+        <h1 class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3">
+          <a href="/">
+            <img src="./assets/img/AGV.Logo.svg" width="110" height="35" alt="AGV">
+          </a>
+        </h1>
+
+        <!-- Centered Settings Text -->
+        <div class="mx-auto">
+          <h1 class="navbar-text fw-bold">NVE Settings
+          </h1>
+        </div>
+
+        <div class="navbar-nav flex-row order-md-last">
+          <div class="nav-item">
+
+            <div class="btn-list">
+              <div class="">
+                <a id="agv-identify" class="btn btn-info w-100">
+                  Identify
+                </a>
+              </div>
+              <div class="">
+                <a id="agv-restart" class="btn btn-danger w-100">
+                  Restart
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-wrapper">
+
+      <!-- Page body -->
+      <div class="page-body">
+        <div class="container-xl">
+          <div class="row row-cards">
+
+
+            <div class="col-md-12">
+              <div class="card">
+                <div class="card-body">
+                  <h3 class="card-title">NVE - Non-Volatile Storage</h3>
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="mb-3">
+                        <a id="load-nve-data" href="#" class="btn btn-primary">
+                          Load NVE Data
+                        </a>
+                      </div>
+                    </div>
+
+                    <div class="col-md-12">
+                      <div class="table-responsive">
+                        <table class="table table-vcenter card-table">
+                          <thead>
+                            <tr>
+                              <th>key</th>
+                              <th>typ-id</th>
+                              <th>typ</th>
+                              <th>value</th>
+                            </tr>
+                          </thead>
+                          <tbody id="nve-table-body">
+                    
+
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+
+                  </div>
+                </div>
+
+
+              </div>
+            </div>
+
+
+
+
+
+            <footer class="footer footer-transparent d-print-none">
+              <div class="container-xl">
+                <div class="row text-center">
+                  <div class="col-12">
+                    <p class="mb-0">© 2025 HTL-Braunau. All rights reserved. v1.0.0-beta19</p>
+                  </div>
+                </div>
+              </div>
+            </footer>
+
+          </div>
+        </div>
+
+      </div>
+
+      <script src="./assets/js/tabler.min.js"></script>
+      <script src="./assets/js/jquery-3.7.1.min.js"></script>
+      <script src="./assets/js/qrcode.min.js"></script>
+
+      <script src="./assets/js/agv-common.js?v=1.0"></script>
+      <script src="./assets/js/agv-nve.js?v=1.0"></script>
+
+</body>
+
+</html>

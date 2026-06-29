@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <title>AGV-Dashboard - HTL Braunau</title>
+  <link href="./assets/css/tabler.min.css" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="page">
+    <!-- Navbar -->
+    <header class="navbar navbar-expand-md d-print-none">
+      <div class="container-xl">
+        <!-- Logo -->
+        <h1 class="navbar-brand navbar-brand-autodark pe-0 pe-md-3">
+          <a href="/settings">
+            <img src="./assets/img/AGV.Logo.svg" width="110" height="35" alt="AGV">
+          </a>
+        </h1>
+
+        <!-- Centered Settings Text -->
+        <div class="mx-auto">
+          <h1 class="navbar-text fw-bold">Wifi Settings</h1>
+        </div>
+
+        <div class="navbar-nav flex-row order-md-last">
+          <div class="nav-item">
+
+            <div class="btn-list ">
+              <div class="d-none">
+                <a id="agv-identify" class="btn btn-info w-100">
+                  Identify
+                </a>
+              </div>
+              <div class="">
+                <a id="agv-restart" class="btn btn-danger w-100">
+                  Restart
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+    <div class="page-wrapper">
+      <!-- Page body -->
+      <div class="page-body">
+        <div class="container-xl">
+          <div class="row row-deck row-cards">
+            <div class="col-md-12">
+              <div class="card">
+                <div class="card-header">
+                  <ul class="nav nav-tabs card-header-tabs" data-bs-toggle="tabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                      <a href="#tabs-wifi-mode" class="nav-link active" data-bs-toggle="tab" aria-selected="true"
+                        role="tab">Wifi Mode</a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <a href="#tabs-wifi-ap" class="nav-link" data-bs-toggle="tab" aria-selected="false" role="tab">AP
+                        Settings</a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <a href="#tabs-wifi-01" class="nav-link" data-bs-toggle="tab" aria-selected="false"
+                        role="tab">Wifi 01</a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <a href="#tabs-wifi-02" class="nav-link" data-bs-toggle="tab" aria-selected="false"
+                        role="tab">Wifi 02</a>
+                    </li>
+                    <li class="nav-item d-none" role="presentation">
+                      <a href="#tabs-wifi-03" class="nav-link" data-bs-toggle="tab" aria-selected="false"
+                        role="tab">Wifi 03</a>
+                    </li>
+                    <li class="nav-item d-none" role="presentation">
+                      <a href="#tabs-wifi-04" class="nav-link" data-bs-toggle="tab" aria-selected="false"
+                        role="tab">Wifi 04</a>
+                    </li>
+                    <li class="nav-item d-none" role="presentation">
+                      <a href="#tabs-wifi-05" class="nav-link" data-bs-toggle="tab" aria-selected="false"
+                        role="tab">Wifi 05</a>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="card-body">
+                  <div class="tab-content">
+                    <div class="tab-pane active show" id="tabs-wifi-mode" role="tabpanel">
+                      <h2>Select Wifi-Mode</h2>
+                      <div class="mb-6">
+                        <div>
+                          <label class="form-check">
+                            <input class="form-check-input" type="radio" value="ap" name="wifi-mode" checked="">
+                            <span class="form-check-label">AP-Mode</span>
+                          </label>
+                          <label class="form-check">
+                            <input class="form-check-input" type="radio" value="wifi-01" name="wifi-mode">
+                            <span class="form-check-label">Wifi 01</span>
+                          </label>
+                          <label class="form-check">
+                            <input class="form-check-input" type="radio" value="wifi-02" name="wifi-mode">
+                            <span class="form-check-label">Wifi 02</span>
+                          </label>
+                          <label class="form-check d-none">
+                            <input class="form-check-input" type="radio" value="wifi-03" name="wifi-mode">
+                            <span class="form-check-label">Wifi 03</span>
+                          </label>
+                          <label class="form-check d-none">
+                            <input class="form-check-input" type="radio" value="wifi-04" name="wifi-mode">
+                            <span class="form-check-label">Wifi 04</span>
+                          </label>
+                          <label class="form-check d-none">
+                            <input class="form-check-input" type="radio" value="wifi-05" name="wifi-mode">
+                            <span class="form-check-label">Wifi 05</span>
+                          </label>
+                        </div>
+                      </div>
+                      <!-- Save Button -->
+                      <div class="mt-4">
+                        <button id="agv-wifi-saveMode" type="button" class="btn btn-success">Save Mode Settings</button>
+                      </div>
+                    </div>
+
+
+                    <!-------------------------- Access Point Settings --------------------------------->
+                    <div class="tab-pane" id="tabs-wifi-ap" role="tabpanel">
+                      <h2>Access Point Settings</h2>
+
+                      <!-- SSID Field -->
+                      <div class="mb-3">
+                        <label class="form-label" for="ap-ssid">SSID: <span class="text-muted">has to start with prefix 
+                          <b>agv_</b></span></label> 
+                        <input type="text" class="form-control" id="ap-ssid" name="ssid" placeholder="Enter SSID">
+                      </div>
+
+                      <!-- Password Field with Visibility Toggle -->
+                      <div class="mb-3 position-relative">
+                        <label class="form-label" for="ap-password">Password: <span class="text-muted">min. 8
+                          characters</span></label> 
+                        <input type="password" class="form-control" id="ap-password" name="password"
+                          placeholder="Enter password" minlength="8" required>
+                      </div>
+
+                      <!-- DHCP/Static Selection -->
+                      <div class="mb-3  d-none">
+                        <div class="form-label">Connection Mode</div>
+                        <div>
+                          <label class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="ap-mode-dhcp" name="ap-mode" value="dhcp"
+                              checked="">
+                            <span class="form-check-label">DHCP Mode</span>
+                          </label>
+                          <label class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="ap-mode-static" name="ap-mode"
+                              value="static">
+                            <span class="form-check-label">Static IP</span>
+                          </label>
+                        </div>
+                      </div>
+
+                      <!-- IP Address Field with Validation -->
+                      <div class="mb-3 d-none">
+                        <label class="form-label" for="ap-ip-address">IP Address:</label>
+                        <input type="text" class="form-control" id="ap-ip-address" name="ip-address"
+                          placeholder="Enter IP Address" title="Enter a valid IP address">
+                      </div>
+
+                      <!-- Mask Field with Validation -->
+                      <div class="mb-3 d-none">
+                        <label class="form-label" for="ap-subnet-mask">Subnet Mask:</label>
+                        <input type="text" class="form-control" id="ap-subnet-mask" name="subnet-mask"
+                          placeholder="Enter Subnet Mask" title="Enter a valid IP address">
+                      </div>
+
+                      <!-- Gateway Field with Validation -->
+                      <div class="mb-3 d-none">
+                        <label class="form-label" for="ap-gateway">Gateway:</label>
+                        <input type="text" class="form-control" id="ap-gateway" name="gateway"
+                          placeholder="Enter Gateway Address" title="Enter a valid IP address">
+                      </div>
+
+                      <!-- DNS1 Field with Validation -->
+                      <div class="mb-3 d-none">
+                        <label class="form-label" for="ap-dns1">DNS 1:</label>
+                        <input type="text" class="form-control" id="ap-dns1" name="dns1" placeholder="Enter Primary DNS"
+                          title="Enter a valid IP address">
+                      </div>
+
+                      <!-- DNS2 Field with Validation -->
+                      <div class="mb-3 d-none">
+                        <label class="form-label" for="ap-dns2">DNS 2:</label>
+                        <input type="text" class="form-control" id="ap-dns2" name="dns2"
+                          placeholder="Enter Secondary DNS" title="Enter a valid IP address">
+                      </div>
+
+                      <!-- Save Button -->
+                      <div class="mt-4">
+                        <button type="button" class="btn btn-success" id="ap-save">Save AP Settings</button>
+                      </div>
+                    </div>
+
+
+
+
+                    <!-------------------------------- WIFI 01 ---------------------------------------->
+                    <div class="tab-pane" id="tabs-wifi-01" role="tabpanel">
+                      <h2>Access Point Settings</h2>
+
+                      <!-- SSID Field -->
+                      <div class="mb-3">
+                        <label class="form-label" for="wifi-01-ssid">SSID:</label>
+                        <input type="text" class="form-control" id="wifi-01-ssid" name="ssid" placeholder="Enter SSID">
+                      </div>
+
+                      <!-- Password Field with Visibility Toggle -->
+                      <div class="mb-3 position-relative">
+                        <label class="form-label" for="wifi-01-password">Password:</label>
+                        <input type="password" class="form-control" id="wifi-01-password" name="password"
+                          placeholder="Enter password" minlength="8" required>
+                      </div>
+
+                      <!-- DHCP/Static Selection -->
+                      <div class="mb-3  d-none">
+                        <div class="form-label">Connection Mode</div>
+                        <div>
+                          <label class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="wifi-01-mode-dhcp" name="wifi-01-mode"
+                              value="dhcp" checked="">
+                            <span class="form-check-label">DHCP Mode</span>
+                          </label>
+                          <label class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="wifi-01-mode-static" name="wifi-01-mode"
+                              value="static">
+                            <span class="form-check-label">Static IP</span>
+                          </label>
+                        </div>
+                      </div>
+
+                      <!-- IP Address Field with Validation -->
+                      <div class="mb-3 d-none">
+                        <label class="form-label" for="wifi-01-ip-address">IP Address:</label>
+                        <input type="text" class="form-control" id="wifi-01-ip-address" name="ip-address"
+                          placeholder="Enter IP Address" title="Enter a valid IP address">
+                      </div>
+
+                      <!-- Mask Field with Validation -->
+                      <div class="mb-3 d-none">
+                        <label class="form-label" for="wifi-01-subnet-mask">Subnet Mask:</label>
+                        <input type="text" class="form-control" id="wifi-01-subnet-mask" name="subnet-mask"
+                          placeholder="Enter Subnet Mask" title="Enter a valid IP address">
+                      </div>
+
+                      <!-- Gateway Field with Validation -->
+                      <div class="mb-3 d-none">
+                        <label class="form-label" for="wifi-01-gateway">Gateway:</label>
+                        <input type="text" class="form-control" id="wifi-01-gateway" name="gateway"
+                          placeholder="Enter Gateway Address" title="Enter a valid IP address">
+                      </div>
+
+                      <!-- DNS1 Field with Validation -->
+                      <div class="mb-3 d-none">
+                        <label class="form-label" for="wifi-01-dns1">DNS 1:</label>
+                        <input type="text" class="form-control" id="wifi-01-dns1" name="dns1"
+                          placeholder="Enter Primary DNS" title="Enter a valid IP address">
+                      </div>
+
+                      <!-- DNS2 Field with Validation -->
+                      <div class="mb-3 d-none">
+                        <label class="form-label" for="wifi-01-dns2">DNS 2:</label>
+                        <input type="text" class="form-control" id="wifi-01-dns2" name="dns2"
+                          placeholder="Enter Secondary DNS" title="Enter a valid IP address">
+                      </div>
+
+                      <!-- Save Button -->
+                      <div class="mt-4">
+                        <button type="button" class="btn btn-success" id="wifi-01-save">Save Wifi-01 Settings</button>
+                      </div>
+                    </div>
+
+
+
+                    
+                    <!-------------------------------- WIFI 02 ---------------------------------------->
+                    <div class="tab-pane" id="tabs-wifi-02" role="tabpanel">
+                      <h2>Access Point Settings</h2>
+
+                      <!-- SSID Field -->
+                      <div class="mb-3">
+                        <label class="form-label" for="wifi-02-ssid">SSID:</label>
+                        <input type="text" class="form-control" id="wifi-02-ssid" name="ssid" placeholder="Enter SSID">
+                      </div>
+
+                      <!-- Password Field with Visibility Toggle -->
+                      <div class="mb-3 position-relative">
+                        <label class="form-label" for="wifi-02-password">Password:</label>
+                        <input type="password" class="form-control" id="wifi-02-password" name="password"
+                          placeholder="Enter password" minlength="8" required>
+                      </div>
+
+                      <!-- DHCP/Static Selection -->
+                      <div class="mb-3  d-none">
+                        <div class="form-label">Connection Mode</div>
+                        <div>
+                          <label class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="wifi-02-mode-dhcp" name="wifi-02-mode"
+                              value="dhcp" checked="">
+                            <span class="form-check-label">DHCP Mode</span>
+                          </label>
+                          <label class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="wifi-02-mode-static" name="wifi-02-mode"
+                              value="static">
+                            <span class="form-check-label">Static IP</span>
+                          </label>
+                        </div>
+                      </div>
+
+                      <!-- IP Address Field with Validation -->
+                      <div class="mb-3 d-none">
+                        <label class="form-label" for="wifi-02-ip-address">IP Address:</label>
+                        <input type="text" class="form-control" id="wifi-02-ip-address" name="ip-address"
+                          placeholder="Enter IP Address" title="Enter a valid IP address">
+                      </div>
+
+                      <!-- Mask Field with Validation -->
+                      <div class="mb-3 d-none">
+                        <label class="form-label" for="wifi-02-subnet-mask">Subnet Mask:</label>
+                        <input type="text" class="form-control" id="wifi-02-subnet-mask" name="subnet-mask"
+                          placeholder="Enter Subnet Mask" title="Enter a valid IP address">
+                      </div>
+
+                      <!-- Gateway Field with Validation -->
+                      <div class="mb-3 d-none">
+                        <label class="form-label" for="wifi-02-gateway">Gateway:</label>
+                        <input type="text" class="form-control" id="wifi-02-gateway" name="gateway"
+                          placeholder="Enter Gateway Address" title="Enter a valid IP address">
+                      </div>
+
+                      <!-- DNS1 Field with Validation -->
+                      <div class="mb-3 d-none">
+                        <label class="form-label" for="wifi-02-dns1">DNS 1:</label>
+                        <input type="text" class="form-control" id="wifi-02-dns1" name="dns1"
+                          placeholder="Enter Primary DNS" title="Enter a valid IP address">
+                      </div>
+
+                      <!-- DNS2 Field with Validation -->
+                      <div class="mb-3 d-none">
+                        <label class="form-label" for="wifi-02-dns2">DNS 2:</label>
+                        <input type="text" class="form-control" id="wifi-02-dns2" name="dns2"
+                          placeholder="Enter Secondary DNS" title="Enter a valid IP address">
+                      </div>
+
+                      <!-- Save Button -->
+                      <div class="mt-4">
+                        <button type="button" class="btn btn-success" id="wifi-02-save">Save Wifi-02 Settings</button>
+                      </div>
+                    </div>
+
+
+                    <!-------------------------------- WIFI 03 --------------------------------------
+                    <div class="tab-pane" id="tabs-wifi-03" role="tabpanel">
+                      <h4>tabs-wifi-03</h4>
+                      <p>Cursus turpis vestibulum, dui in pharetra vulputate id sed non turpis ultricies fringilla at
+                        sed facilisis lacus pellentesque purus nibh.</p>
+                    </div>
+                    -->
+
+                    <!-------------------------------- WIFI 04 ------------------------------------
+                    <div class="tab-pane" id="tabs-wifi-04" role="tabpanel">
+                      <h4>tabs-wifi-04</h4>
+                      <p>Cursus turpis vestibulum, dui in pharetra vulputate id sed non turpis ultricies fringilla at
+                        sed facilisis lacus pellentesque purus nibh.</p>
+                    </div
+                    >---->
+
+                    <!-------------------------------- WIFI 05 -------------------------------------
+                    <div class="tab-pane" id="tabs-wifi-05" role="tabpanel">
+                      <h4>tabs-wifi-05</h4>
+                      <p>Cursus turpis vestibulum, dui in pharetra vulputate id sed non turpis ultricies fringilla at
+                        sed facilisis lacus pellentesque purus nibh.</p>
+                    </div>
+                    --->
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+
+            <div class="col-lg-12">
+              <div class="card">
+                <div id="agv-alertBox" class="card-body">
+                  <h2 class="card-title">Info/Status:</h2>
+
+
+
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer footer-transparent d-print-none">
+        <div class="container-xl">
+          <div class="row text-center">
+            <div class="col-12">
+              <p class="mb-0">© 2025 HTL-Braunau. All rights reserved. v1.0.0-beta19</p>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+  <script src="./assets/js/tabler.min.js"></script>
+  <script src="./assets/js/jquery-3.7.1.min.js"></script>
+
+
+  <script src="./assets/js/agv-wifiSettings.js?v=1.0"></script>
+  <script src="./assets/js/agv-common.js?v=1.0"></script>
+
+</body>
+
+</html>

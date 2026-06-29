@@ -1,0 +1,243 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <title>AGV-Dashboard - HTL Braunau</title>
+  <link href="./assets/css/tabler.min.css" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="page">
+    <!-- Navbar -->
+    <header class="navbar navbar-expand-md d-print-none">
+      <div class="container-xl">
+        <h1 class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3">
+          <a href="/">
+            <img src="./assets/img/AGV.Logo.svg" width="110" height="35" alt="AGV">
+          </a>
+        </h1>
+
+
+        <!-- Centered Settings Text -->
+        <div class="mx-auto">
+          <h1 class="navbar-text fw-bold">Settings</h1>
+        </div>
+
+        <div class="navbar-nav flex-row order-md-last">
+          <div class="nav-item">
+
+            <div class="btn-list">
+              <div class="">
+                <a id="agv-identify" class="btn btn-info w-100">
+                  Identify
+                </a>
+              </div>
+              <div class="">
+                <a id="agv-restart" class="btn btn-danger w-100">
+                  Restart
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </header>
+    <div class="page-wrapper">
+
+      <!-- Page body -->
+      <div class="page-body">
+        <div class="container-xl">
+          <div class="row row-deck row-cards">
+
+            <div class="col-md-6 col-lg-3">
+              <div class="card">
+                <div class="card-status-top bg-danger"></div>
+                <div class="card-body">
+                  <h3 class="card-title">Basic Settings and Information</h3>
+                  <p class="text-secondary">View basic information and settings, including hostname, API key, firmware
+                    version, and more.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <div class="card">
+                <div class="card-status-top bg-danger"></div>
+                <div class="card-body">
+                  <a href="settings.wifi">
+                    <h3 class="card-title">Wifi-Settings</h3>
+                  </a>
+                  <p class="text-secondary">Configure Wi-Fi settings, including Wi-Fi mode, SSID, password options, and
+                    DHCP versus static IP settings.</p>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+              <div class="card">
+                <div class="card-status-top bg-danger"></div>
+                <div class="card-body">
+                  <h3 class="card-title">Accu-Sensing</h3>
+                  <p class="text-secondary">Enable or disable Accu-Sensing, set thresholds, and view current values.</p>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+              <div class="card">
+                <div class="card-status-top bg-danger"></div>
+                <div class="card-body">
+                  <h3 class="card-title">Function Test</h3>
+                  <p class="text-secondary">Test options for AGV components, including buzzer, LED, stepper motor, and
+                    display functions.</p>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+              <div class="card">
+                <div class="card-status-top bg-danger"></div>
+                <div class="card-body">
+                  <a href="settings.i2c">
+                    <h3 class="card-title">I2C Scanner</h3>
+                  </a>
+                  <p class="text-secondary">Scan the I2C bus and display all available devices.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <div class="card">
+                <div class="card-status-top bg-danger"></div>
+                <div class="card-body">
+                  <a href="settings.sensors">
+                    <h3 class="card-title">Sensors</h3>
+                  </a>
+                  <p class="text-secondary">View ToF distance readings and enable/disable the sensor.</p>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+              <div class="card">
+                <div class="card-status-top bg-danger"></div>
+                <div class="card-body">
+
+                  <a href="settings.nve">
+                    <h3 class="card-title">NVS - Non-Volatile Storage</h3>
+                  </a>
+
+                  <p class="text-secondary">Display namespaces and view key/value pairs.</p>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+              <div class="card">
+                <div class="card-status-top bg-danger"></div>
+                <div class="card-body">
+                  <a href="settings.esp32">
+                    <h3 class="card-title">ESP32</h3>
+                  </a>
+                  <p class="text-secondary">Display information about the ESP32, including version, memory sizes, and
+                    available hardware options.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <div class="card">
+                <div class="card-status-top bg-danger"></div>
+                <div class="card-body">
+                  <h3 class="card-title">WhereIsMyAGV</h3>
+                  <p class="text-secondary">Configure settings for the WhereIsMyAGV service, including enabling or
+                    disabling and managing links or locations.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <div class="card">
+                <div class="card-status-top bg-danger"></div>
+                <div class="card-body">
+                  <a href="settings.qr">
+                    <h3 class="card-title">QR Codes</h3>
+                  </a>
+                  <p class="text-secondary">QR codes for Wi-Fi access and motion control links, useful for presentation
+                    modes.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <div class="card">
+                <div class="card-status-top bg-danger"></div>
+                <div class="card-body">
+                  <h3 class="card-title">FreeRTOS Information</h3>
+                  <p class="text-secondary">Information about currently running tasks, memory usage, and more.</p>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+              <div class="card">
+                <div class="card-status-top bg-danger"></div>
+                <div class="card-body">
+                  <a href="settings.pwm">
+                    <h3 class="card-title">PWM Channel Configuration</h3>
+                  </a>
+                  <p class="text-secondary">Enable or disable channels, toggle PWM mode, and set limits and speed
+                    parameters.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <div class="card">
+                <div class="card-status-top bg-danger"></div>
+                <div class="card-body">
+                  <a href="settings.partitions">
+                    <h3 class="card-title">ESP32 Partitions</h3>
+                  </a>
+                  <p class="text-secondary">View the partition table, sizes, types, OTA slots, and current usage.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer footer-transparent d-print-none">
+        <div class="container-xl">
+          <div class="row text-center">
+            <div class="col-12">
+              <p class="mb-0">© 2025 HTL-Braunau. All rights reserved. v1.0.0-beta19</p>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <script src="./assets/js/tabler.min.js"></script>
+  <script src="./assets/js/jquery-3.7.1.min.js"></script>
+
+  <script src="./assets/js/agv-common.js?v=1.0"></script>
+
+</body>
+
+</html>

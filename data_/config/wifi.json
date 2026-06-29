@@ -1,0 +1,57 @@
+{
+    "default_ap": {
+      "ssid": "Default_AP_SSID",
+      "password": "Default_AP_Password",
+      "use_dhcp": false,
+      "static_ip": {
+        "ip": "192.168.4.1",
+        "subnet": "255.255.255.0",
+        "gateway": "192.168.4.1",
+        "dns": "8.8.8.8"
+      }
+    },
+    "active_mode": {
+      "mode": "connectToWifi",  // Alternativ "AP"
+      "network_reference": 1    // Index des Netzwerks im "networks"-Array (z.B. 0 für Network_1)
+    },
+    "networks": [
+      {
+        "ssid": "Network_1",
+        "password": "Password_1",
+        "use_dhcp": true
+      },
+      {
+        "ssid": "Network_2",
+        "password": "Password_2",
+        "use_dhcp": false,
+        "static_ip": {
+          "ip": "192.168.1.100",
+          "subnet": "255.255.255.0",
+          "gateway": "192.168.1.1",
+          "dns": "8.8.8.8"
+        }
+      },
+      {
+        "ssid": "Network_3",
+        "password": "Password_3",
+        "use_dhcp": true
+      },
+      {
+        "ssid": "Network_4",
+        "password": "Password_4",
+        "use_dhcp": false,
+        "static_ip": {
+          "ip": "192.168.2.120",
+          "subnet": "255.255.255.0",
+          "gateway": "192.168.2.1",
+          "dns": "8.8.4.4"
+        }
+      },
+      {
+        "ssid": "Network_5",
+        "password": "Password_5",
+        "use_dhcp": true
+      }
+    ]
+  }
+  

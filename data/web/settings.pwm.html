@@ -1,0 +1,232 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <title>AGV-Motion</title>
+  <link href="./assets/css/tabler.min.css" rel="stylesheet" />
+  <link href="./assets/css/agv-styles.css" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="page">
+    <!-- Navbar -->
+    <header class="navbar navbar-expand-md d-print-none">
+      <div class="container-xl">
+        <h1 class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3">
+          <a href="/">
+            <img src="./assets/img/AGV.Logo.svg" width="110" height="35" alt="AGV">
+          </a>
+        </h1>
+
+        <!-- Centered Settings Text -->
+        <div class="mx-auto">
+          <h1 class="navbar-text fw-bold">PWM Settings
+          </h1>
+        </div>
+
+        <div class="navbar-nav flex-row order-md-last">
+          <div class="nav-item">
+
+            <div class="btn-list">
+              <div class="">
+                <a id="agv-identify" class="btn btn-info w-100">
+                  Identify
+                </a>
+              </div>
+              <div class="">
+                <a id="agv-restart" class="btn btn-danger w-100">
+                  Restart
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-wrapper">
+
+      <!-- Page body -->
+      <div class="page-body">
+        <div class="container-xl">
+          <div class="row row-cards">
+
+
+            <div class="col-md-12">
+              <div class="card">
+                <div class="card-body">
+                  <h3 class="card-title">PWM Enable</h3>
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="mb-3">
+                        <label class="form-check form-switch">
+                          <input id="pwm-enable" class="form-check-input" type="checkbox">
+                          <span class="form-check-label">Enable PWM</span>
+                        </label>
+                        <a id="save-pwm-enable" href="#" class="btn btn-primary">
+                          Save Changes
+                        </a>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+
+              </div>
+            </div>
+
+
+
+            <div class="col-md-12">
+              <div class="card">
+                <div class="card-body">
+                  <h3 class="card-title">Active PWM-Channels</h3>
+                  <div class="row">
+                    <div class="col-md-6">
+
+                      <div class="mb-3">
+                        <fieldset id="fieldset-activeChannels">
+                          <!--<label class="form-label" for="max-value"></label>-->
+                          <input id="active-channels" type="number" class="form-control" value="1" min="1" max="16"
+                            step="1" />
+                          </select>
+                          <div class="mt-3">
+                            <a id="save-active-channels" href="#" class="btn btn-primary">
+                              Save Changes
+                            </a>
+                          </div>
+                        </fieldset>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="col-md-12">
+                <div class="card">
+                  <div class="card-body">
+                    <h3 class="card-title">Channel Settings</h3>
+                    <div class="row">
+                      <div class="col-md-12">
+                        <fieldset id="fieldset-settings">
+                          <div class="mb-3">
+                            <div class="col-md-5 mb-3">
+                              <label class="form-label" for="max-value">Select a channel</label>
+                              <input id="channel-id" type="number" class="form-control" value="1" min="1" max="16"
+                                step="1" />
+                            </div>
+
+                          </div>
+
+                          <div class="mb-3">
+                            <label class="form-label">Einstellungen</label>
+
+
+                            <div class="row">
+                              <div class="col-md-5 mb-3">
+                                <label class="form-label" for="min-value">Min Value (0–180)</label>
+                                <input id="min-value" type="number" class="form-control" value="0" min="0" max="180"
+                                  step="1" />
+                              </div>
+
+                              <div class="col-md-5 mb-3">
+                                <label class="form-label" for="max-value">Max Value (0–180)</label>
+                                <input id="max-value" type="number" class="form-control" value="180" min="0" max="180"
+                                  step="1" />
+                              </div>
+
+                              <div class="col-md-5 mb-3">
+                                <label class="form-label" for="start-value">Start Value (0–180)</label>
+                                <input id="start-value" type="number" class="form-control" value="40" min="0" max="180"
+                                  step="1" />
+                              </div>
+                              <div class="col-md-5 mb-3">
+                                <label class="form-label" for="current-pos">Current Position (0–180)</label>
+                                <input id="current-pos" type="number" class="form-control" value="40" min="0" max="180"
+                                  step="1" readonly disabled />
+                              </div>
+                              <div class="col-md-5 mb-3">
+                                <label class="form-label" for="full-sweep-time">FullSweepTime [ms] (1–10000)</label>
+                                <input id="full-sweep-time" type="number" class="form-control" value="200" min="1"
+                                  max="100000" step="1" />
+                              </div>
+                            </div>
+
+                            <div class="mb-3">
+                              <!-- 2 button mit col-3 nebeneinander-->
+                              <div class="row">
+                                <div class="col-3">
+                                  <button id="save-channel-settings" type="button" class="btn btn-primary w-100">Save Changes</button>
+                                </div>
+                                <div class="col-3">
+                                  <button id="reload-channel-settings" type="button" class="btn btn-secondary w-100">Reload</button>
+                                </div>
+                              </div>
+
+                            </div>
+                            <div class="col-md-5 mb-3">
+                              <label class="form-label" for="current-pos">New Position (0–180)</label>
+                              <input id="new-pos" type="number" class="form-control" value="40" min="0" max="180"
+                                step="1" />
+                            </div>
+
+                            <div class="mb-3">
+
+                              <button id="save-setNewPosition" type="button" class="btn btn-primary">Set New
+                                Position</button>
+                            </div>
+
+                          </div>
+                        </fieldset>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-12">
+                  <div class="card">
+                    <div id="agv-alertBox" class="card-body">
+                      <h2 class="card-title">Info/Status:</h2>
+
+                      <div id="settings-error" style="color:#b00020; white-space:pre-line;"></div>
+
+                    </div>
+                  </div>
+                </div>
+
+
+
+
+
+                <footer class="footer footer-transparent d-print-none">
+                  <div class="container-xl">
+                    <div class="row text-center">
+                      <div class="col-12">
+                        <p class="mb-0">© 2025 HTL-Braunau. All rights reserved. v1.0.0-beta19</p>
+                      </div>
+                    </div>
+                  </div>
+                </footer>
+
+              </div>
+            </div>
+
+          </div>
+
+          <script src="./assets/js/tabler.min.js"></script>
+          <script src="./assets/js/jquery-3.7.1.min.js"></script>
+          <script src="./assets/js/qrcode.min.js"></script>
+
+          <script src="./assets/js/agv-common.js?v=1.0"></script>
+          <script src="./assets/js/agv-pwm.js?v=1.0"></script>
+
+</body>
+
+</html>

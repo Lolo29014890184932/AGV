@@ -1,0 +1,28 @@
+
+###
+
+POST {{baseUrl}}/agv/stepper/enable HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+# enable=on
+enable=on
+
+###
+
+POST {{baseUrl}}/agv/stepper/setVelocity HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+#velLeftPerc=10.0&velRightPerc=15.0
+velLeftPerc=0&velRightPerc=0
+
+###
+
+POST {{baseUrl}}/info/esp32/chip  HTTP/1.1
+
+###
+
+PUT {{baseUrl}}/info/esp32/chip  HTTP/1.1
+
+###
+
+DELETE {{baseUrl}}/info/esp32/chip  HTTP/1.1

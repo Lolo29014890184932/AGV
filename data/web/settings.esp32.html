@@ -1,0 +1,253 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <title>AGV - ESP32 Settings</title>
+  <link href="./assets/css/tabler.min.css" rel="stylesheet" />
+  <link href="./assets/css/agv-styles.css" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="page">
+    <!-- Navbar -->
+    <header class="navbar navbar-expand-md d-print-none">
+      <div class="container-xl">
+        <h1 class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3">
+          <a href="/">
+            <img src="./assets/img/AGV.Logo.svg" width="110" height="35" alt="AGV">
+          </a>
+        </h1>
+
+        <!-- Centered Settings Text -->
+        <div class="mx-auto">
+          <h1 class="navbar-text fw-bold">ESP32 System Information</h1>
+        </div>
+
+        <div class="navbar-nav flex-row order-md-last">
+          <div class="nav-item">
+
+            <div class="btn-list">
+              <div class="">
+                <a id="agv-reload" class="btn btn-primary w-100">
+                  Reload
+                </a>
+              </div>
+              <div class="">
+                <a id="agv-identify" class="btn btn-info w-100">
+                  Identify
+                </a>
+              </div>
+              <div class="">
+                <a id="agv-restart" class="btn btn-danger w-100">
+                  Restart
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-wrapper">
+
+      <!-- Page body -->
+      <div class="page-body">
+        <div class="container-xl">
+
+          <!-- System Overview Row -->
+          <div class="row row-cards mb-3">
+            <div class="col-md-6 col-lg-3">
+              <div class="card">
+                <div class="card-body">
+                  <div class="d-flex align-items-end">
+                    <div>
+                      <div class="h3 mb-0" id="esp32-uptime-value">--:--:--</div>
+                      <div class="text-muted">Uptime</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <div class="card">
+                <div class="card-body">
+                  <div class="d-flex align-items-end">
+                    <div>
+                      <div class="h3 mb-0" id="esp32-cpu-freq-value">-- MHz</div>
+                      <div class="text-muted">CPU Frequency</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <div class="card">
+                <div class="card-body">
+                  <div class="d-flex align-items-end">
+                    <div>
+                      <div class="h3 mb-0" id="esp32-cores-value">--</div>
+                      <div class="text-muted">CPU Cores</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <div class="card">
+                <div class="card-body">
+                  <div class="d-flex align-items-end">
+                    <div>
+                      <div class="h3 mb-0" id="esp32-reset-reason-value">--</div>
+                      <div class="text-muted">Last Reset</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chip Information Card -->
+          <div class="row row-cards mb-3">
+            <div class="col-md-6">
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Chip Information</h3>
+                </div>
+                <div class="card-body">
+                  <div id="esp32-chip-info-content">
+                    <div class="skeleton-loading">
+                      <div class="skeleton-line"></div>
+                      <div class="skeleton-line"></div>
+                      <div class="skeleton-line"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Memory Information Card -->
+            <div class="col-md-6">
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Memory Information</h3>
+                </div>
+                <div class="card-body">
+                  <div id="esp32-memory-info-content">
+                    <div class="skeleton-loading">
+                      <div class="skeleton-line"></div>
+                      <div class="skeleton-line"></div>
+                      <div class="skeleton-line"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flash & Network Row -->
+          <div class="row row-cards mb-3">
+            <div class="col-md-6">
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Flash Memory</h3>
+                </div>
+                <div class="card-body">
+                  <div id="esp32-flash-info-content">
+                    <div class="skeleton-loading">
+                      <div class="skeleton-line"></div>
+                      <div class="skeleton-line"></div>
+                      <div class="skeleton-line"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Partitions Overview -->
+            <div class="col-md-6">
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Partition Overview</h3>
+                </div>
+                <div class="card-body">
+                  <div id="esp32-partitions-summary-content">
+                    <div class="skeleton-loading">
+                      <div class="skeleton-line"></div>
+                      <div class="skeleton-line"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chip Features Card -->
+          <div class="row row-cards mb-3">
+            <div class="col-md-6">
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Chip Features</h3>
+                </div>
+                <div class="card-body">
+                  <div id="esp32-features-content">
+                    <div class="skeleton-loading">
+                      <div class="skeleton-line"></div>
+                      <div class="skeleton-line"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Network Information -->
+            <div class="col-md-6">
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Network Information</h3>
+                </div>
+                <div class="card-body">
+                  <div id="esp32-network-info-content">
+                    <div class="skeleton-loading">
+                      <div class="skeleton-line"></div>
+                      <div class="skeleton-line"></div>
+                      <div class="skeleton-line"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="footer footer-transparent d-print-none">
+        <div class="container-xl">
+          <div class="row text-center">
+            <div class="col-12">
+              <p class="mb-0">© 2025 HTL-Braunau. All rights reserved. v1.0.0-beta19</p>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <script src="./assets/js/tabler.min.js"></script>
+  <script src="./assets/js/jquery-3.7.1.min.js"></script>
+
+  <script src="./assets/js/agv-common.js?v=1.0"></script>
+  <script src="./assets/js/agv-esp32.js?v=1.0"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,17 @@
+
+###
+
+GET {{baseUrl}}/info/esp32/network  HTTP/1.1
+
+
+###
+
+PUT {{baseUrl}}/api/info/esp32/network  HTTP/1.1
+
+###
+
+POST {{baseUrl}}/info/esp32/network   HTTP/1.1
+
+###
+
+DELETE {{baseUrl}}/info/esp32/network  HTTP/1.1

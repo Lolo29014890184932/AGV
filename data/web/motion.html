@@ -1,0 +1,119 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <title>AGV-Motion</title>
+  <link href="./assets/css/tabler.min.css" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="page">
+    <!-- Navbar -->
+    <header class="navbar navbar-expand-md d-print-none">
+      <div class="container-xl">
+        <h1 class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3">
+          <a href="/">
+            <img src="./assets/img/AGV.Logo.svg" width="110" height="35" alt="AGV">
+          </a>
+        </h1>
+
+        <!-- Centered Settings Text -->
+        <div class="mx-auto">
+          <h1 class="navbar-text fw-bold">Motion Controller
+          </h1>
+        </div>
+
+        <div class="navbar-nav flex-row order-md-last">
+          <div class="nav-item">
+
+            <div class="btn-list">
+              <div class="">
+                <a id= "agv-identify" class="btn btn-info w-100">
+                  Identify
+                </a>
+              </div>
+              <div class="">
+                <a id= "agv-restart" class="btn btn-danger w-100">
+                  Restart
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-wrapper">
+
+      <!-- Page body -->
+      <div class="page-body">
+        <div class="container-xl">
+          <div class="row row-deck row-cards">
+
+
+
+
+            <div class="col-lg-6">
+              <div class="card">
+                <div class="card-header bg-info text-white">
+                  <h3 class="card-title">AGV-Joystick</h3>
+                </div>
+                <div class="card-body">
+                  <div id="card-settings" class="chart-lg"
+                    style="display: flex; justify-content: center; align-items: center;">
+                    <a href="/joystick">
+                      <img src="assets/img/joystick.png" width="200" height="200" alt="Arrow Cross Image">
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <!-- <div class="col-lg-6">
+              <div class="card">
+                <div class="card-header bg-info text-white">
+                  <h3 class="card-title">Settings Center</h3>
+                </div>
+                <div class="card-body">
+                  <div id="card-settings" class="chart-lg"
+                    style="display: flex; justify-content: center; align-items: center;">
+                    <a href="settings">
+                      <img src="assets/img/settingsWheels.svg" width="200" height="200" alt="Arrow Cross Image">
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div> -->
+
+
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer footer-transparent d-print-none">
+        <div class="container-xl">
+          <div class="row text-center">
+            <div class="col-12">
+              <p class="mb-0">© 2025 HTL-Braunau. All rights reserved. v1.0.0-beta19</p>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <script src="./assets/js/tabler.min.js" ></script>
+  <script src="./assets/js/jquery-3.7.1.min.js"></script>
+
+  <script src="./assets/js/agv-common.js?v=1.0" ></script>
+
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Beschleunigungssensor Daten</title>
+</head>
+<body>
+    <h1>Beschleunigungssensor Daten</h1>
+    <p id="acceleration"></p>
+    <p id="accelerationWithGravity"></p>
+    <p id="rotationRate"></p>
+    <p id="interval"></p>
+
+    <script>
+        if (window.DeviceMotionEvent) {
+            window.addEventListener('devicemotion', function(event) {
+                var acceleration = event.acceleration;
+                var accelerationWithGravity = event.accelerationIncludingGravity;
+                var rotationRate = event.rotationRate;
+                var interval = event.interval;
+
+                document.getElementById('acceleration').innerHTML = 
+                    'Beschleunigung: <br> X: ' + acceleration.x + '<br> Y: ' + acceleration.y + '<br> Z: ' + acceleration.z;
+
+                document.getElementById('accelerationWithGravity').innerHTML = 
+                    'Beschleunigung inkl. Gravitation: <br> X: ' + accelerationWithGravity.x + '<br> Y: ' + accelerationWithGravity.y + '<br> Z: ' + accelerationWithGravity.z;
+
+                document.getElementById('rotationRate').innerHTML = 
+                    'Rotationsrate: <br> Alpha: ' + rotationRate.alpha + '<br> Beta: ' + rotationRate.beta + '<br> Gamma: ' + rotationRate.gamma;
+
+                document.getElementById('interval').innerHTML = 
+                    'Intervall: ' + interval + 'ms';
+            });
+        } else {
+            alert("Dein Browser unterstützt keine DeviceMotionEvents");
+        }
+    </script>
+</body>
+</html>

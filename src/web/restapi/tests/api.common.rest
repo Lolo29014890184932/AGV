@@ -1,0 +1,13 @@
+
+
+###
+
+POST {{baseUrl}}/agv/common/identify HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+
+###
+
+POST {{baseUrl}}/agv/common/restart HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+

@@ -1,0 +1,50 @@
+#agv-joystick {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Macht das Element quadratisch */
+    max-width: 350px;
+    max-height: 350px;
+    background-color: #f0f0f0; /* Beispiel-Hintergrundfarbe */
+    border-radius: 10px; /* Optional: Rundung für den Joystick-Rahmen */
+  }
+
+
+  .slider-large {
+    -webkit-appearance: none; /* Remove default styling */
+    appearance: none;
+    width: 100%;
+    height: 8px; /* Height of the slider track */
+    background: #ddd; /* Background color of the slider track */
+    outline: none;
+    border-radius: 5px; /* Rounded corners on track */
+}
+
+.slider-large::-webkit-slider-thumb {
+    -webkit-appearance: none; /* Remove default styling */
+    appearance: none;
+    width: 24px; /* Width of the slider button */
+    height: 24px; /* Height of the slider button */
+    background-color: #007bff; /* Color of the slider button */
+    border-radius: 50%; /* Round shape for the button */
+    cursor: pointer;
+}
+
+.slider-large::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    background-color: #007bff;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+
+/* #agv-qrcode-webpage {
+    width: 100%; 
+    max-width: 200px; 
+    max-height: 200px;
+    overflow: hidden;
+
+#agv-qrcode-webpage img {
+    width: 100%; 
+    height: 100%; 
+    object-fit: contain; 
+} */

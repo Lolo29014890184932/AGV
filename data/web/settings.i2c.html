@@ -1,0 +1,130 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <title>AGV - I2C Settings</title>
+  <link href="./assets/css/tabler.min.css" rel="stylesheet" />
+  <link href="./assets/css/agv-styles.css" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="page">
+    <!-- Navbar -->
+    <header class="navbar navbar-expand-md d-print-none">
+      <div class="container-xl">
+        <h1 class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3">
+          <a href="/">
+            <img src="./assets/img/AGV.Logo.svg" width="110" height="35" alt="AGV">
+          </a>
+        </h1>
+
+        <!-- Centered Settings Text -->
+        <div class="mx-auto">
+          <h1 class="navbar-text fw-bold">I2C Settings</h1>
+        </div>
+
+        <div class="navbar-nav flex-row order-md-last">
+          <div class="nav-item">
+
+            <div class="btn-list">
+              <div class="">
+                <a id="agv-identify" class="btn btn-info w-100">
+                  Identify
+                </a>
+              </div>
+              <div class="">
+                <a id="agv-restart" class="btn btn-danger w-100">
+                  Restart
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-wrapper">
+
+      <!-- Page body -->
+      <div class="page-body">
+        <div class="container-xl">
+          <div class="row row-cards">
+            <div class="col-md-12">
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">I2C Device Scanner</h3>
+                </div>
+
+                <div class="card-body">
+                  <!-- Scan Button -->
+                  <div class="mb-4">
+                    <button id="agv-i2c-scan-btn" type="button" class="btn btn-primary">
+                      <span class="spinner-border spinner-border-sm me-2 d-none" id="agv-i2c-spinner" role="status" aria-hidden="true"></span>
+                      Scan I2C Bus
+                    </button>
+                    <small class="text-muted d-block mt-2">Scans for connected I2C devices on the bus (addresses 0x01–0x7E)</small>
+                  </div>
+
+                  <!-- Status Message -->
+                  <div id="agv-i2c-status" class="alert alert-info d-none" role="alert">
+                    <span id="agv-i2c-status-text">Ready</span>
+                  </div>
+
+                  <!-- Results Table -->
+                  <div id="agv-i2c-results" class="table-responsive d-none">
+                    <table class="table table-vcenter">
+                      <thead>
+                        <tr>
+                          <th style="width: 50%;">Device</th>
+                          <th style="width: 25%;">Address (Decimal)</th>
+                          <th style="width: 25%;">Address (Hex)</th>
+                        </tr>
+                      </thead>
+                      <tbody id="agv-i2c-devices-tbody">
+                        <!-- Populated by JavaScript -->
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <!-- No Devices Message -->
+                  <div id="agv-i2c-no-devices" class="alert alert-warning d-none" role="alert">
+                    No I2C devices found on the bus.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+
+            <footer class="footer footer-transparent d-print-none">
+              <div class="container-xl">
+                <div class="row text-center">
+                  <div class="col-12">
+                    <p class="mb-0">© 2025 HTL-Braunau. All rights reserved. v1.0.0-beta19</p>
+                  </div>
+                </div>
+              </div>
+            </footer>
+
+          </div>
+        </div>
+
+      </div>
+
+      <script src="./assets/js/tabler.min.js"></script>
+      <script src="./assets/js/jquery-3.7.1.min.js"></script>
+      <script src="./assets/js/qrcode.min.js"></script>
+
+      <script src="./assets/js/agv-common.js?v=1.0"></script>
+      <script src="./assets/js/agv-nve.js?v=1.0"></script>
+      <script src="./assets/js/agv-i2c.js?v=1.0"></script>
+
+</body>
+
+</html>

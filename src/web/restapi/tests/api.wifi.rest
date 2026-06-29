@@ -1,0 +1,20 @@
+
+
+
+
+###
+
+GET {{baseUrl}}/info/esp32/nve/listKeysAndValues?namespace=agv HTTP/1.1
+
+
+
+###
+
+GET {{baseUrl}}/agv/wifi/getWifiSettings HTTP/1.1
+
+
+###
+
+POST /api/agv/wifi/setMode HTTP/1.1
+
+newMode=ap

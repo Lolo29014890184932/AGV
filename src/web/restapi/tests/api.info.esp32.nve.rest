@@ -1,0 +1,11 @@
+
+###
+
+GET {{baseUrl}}/info/esp32/nve/namespaces  HTTP/1.1
+
+
+###
+
+GET {{baseUrl}}/info/esp32/nve/listKeysAndValues?namespace=agv HTTP/1.1
+
+
